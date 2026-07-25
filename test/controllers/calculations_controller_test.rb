@@ -10,7 +10,10 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[property=?][content$=?]", "og:url", "/"
     assert_select "meta[property=?][content$=?]", "og:image", "/opengraph-card.png"
     assert_select "meta[name=?][content$=?]", "twitter:image", "/opengraph-card.png"
+    assert_select "meta[name=?][content=?]", "theme-color", "#FFD03A"
+    assert_select "header p", "Financial tools for understanding prices, value, and purchasing power."
     assert_select "h1", /What was your money\s+really worth\?/
+    assert_select ".dollar-grid[aria-hidden=?]", "true", count: 1
     assert_select "#calculator-panel" do
       assert_select "turbo-frame#result"
       assert_select "turbo-frame#result[autoscroll]", count: 0
@@ -53,7 +56,9 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-analytics-params-value*=?]", '"from_year":2000'
     assert_select "[data-analytics-params-value*=?]", '"to_year":' + CpiCalculator.latest_year.to_s
     assert_select "#calculator-panel > turbo-frame#result" do
-      assert_select "[role=?]", "status"
+      assert_select "[role=?]", "status" do
+        assert_select "p", text: "Calculated result"
+      end
     end
     assert_select "turbo-frame#result[autoscroll]", count: 0
     assert_select "aside[aria-label=?]", "Advertising" do

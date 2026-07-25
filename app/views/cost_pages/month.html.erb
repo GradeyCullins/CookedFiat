@@ -3,70 +3,70 @@
 
 <section class="mx-auto grid min-h-[calc(100svh-11rem)] w-full max-w-7xl content-center gap-6 px-5 py-6 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:py-8">
   <div>
-    <p class="w-fit -rotate-1 bg-[#ffd400] px-3 py-2 font-display text-base font-black uppercase text-[#0a0a0a] shadow-[5px_5px_0_#0a0a0a] sm:text-xl">BLS average price</p>
-    <h1 class="mt-5 max-w-4xl font-display text-5xl font-black leading-[0.94] text-[#cc0000] sm:text-7xl lg:text-8xl">
+    <p class="w-fit -rotate-1 bg-secondary-soft px-3 py-2 font-display text-base font-black uppercase text-ink shadow-[5px_5px_0_var(--color-ink)] sm:text-xl">BLS average price</p>
+    <h1 class="mt-5 max-w-4xl font-display text-5xl font-black leading-[0.94] text-secondary sm:text-7xl lg:text-8xl">
       How much did <%= @item.question_name %> cost in <%= @month_name %> <%= @year %>?
     </h1>
-    <p class="mt-5 max-w-3xl text-xl font-black leading-snug text-[#0a0a0a] sm:text-2xl">
-      <%= @item.question_name.capitalize %> averaged <span class="text-[#cc0000]" data-nosnippet><%= price %></span> <%= @item.unit %> in <%= @month_name %> <%= @year %>.
+    <p class="mt-5 max-w-3xl text-xl font-black leading-snug text-ink sm:text-2xl">
+      <%= @item.question_name.capitalize %> averaged <span class="text-secondary" data-nosnippet><%= price %></span> <%= @item.unit %> in <%= @month_name %> <%= @year %>.
     </p>
   </div>
 
-  <aside class="border-4 border-[#0a0a0a] bg-white p-5 shadow-[10px_10px_0_#1a56db] sm:p-6">
+  <aside class="border-4 border-ink bg-white p-5 shadow-[10px_10px_0_var(--color-primary)] sm:p-6">
     <div data-nosnippet>
-      <p class="font-display text-6xl font-black leading-none text-[#cc0000] sm:text-7xl"><%= price %></p>
-      <p class="mt-2 text-lg font-black uppercase text-[#0a0a0a]"><%= @item.unit %> in <%= @month_name %> <%= @year %></p>
-      <div class="my-5 h-1 bg-[#0a0a0a]"></div>
-      <p class="text-lg font-bold leading-snug text-[#444]">
-        Adjusted with CPI-U, that is about <span class="font-black text-[#0a0a0a]"><%= adjusted_price %></span> in <%= @latest_year %> dollars.
+      <p class="font-display text-6xl font-black leading-none text-secondary sm:text-7xl"><%= price %></p>
+      <p class="mt-2 text-lg font-black uppercase text-ink"><%= @item.unit %> in <%= @month_name %> <%= @year %></p>
+      <div class="my-5 h-1 bg-ink"></div>
+      <p class="text-lg font-bold leading-snug text-ink-muted">
+        Adjusted with CPI-U, that is about <span class="font-black text-ink"><%= adjusted_price %></span> in <%= @latest_year %> dollars.
       </p>
-      <a class="mt-5 inline-flex border-4 border-[#0a0a0a] bg-[#0a0a0a] px-5 py-3 font-display text-xl font-black uppercase text-[#ffd400] shadow-[6px_6px_0_#cc0000] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= calculation_path(amount: @month_price, from_year: @year, to_year: @latest_year) %>">See calculation</a>
-      <p class="mt-5 text-sm font-bold leading-snug text-[#555]">
-        Source: <a class="text-[#1a56db] underline decoration-2 underline-offset-4" href="<%= AveragePriceMonthlyCatalog.data.fetch("source_url") %>" rel="noopener noreferrer"><%= AveragePriceMonthlyCatalog.data.fetch("source") %></a>, <%= @item.series_id %>. Imported from <%= AveragePriceMonthlyCatalog.data.fetch("mirror") %>.
+      <a class="mt-5 inline-flex border-4 border-ink bg-ink px-5 py-3 font-display text-xl font-black uppercase text-secondary-soft shadow-[6px_6px_0_var(--color-secondary)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= calculation_path(amount: @month_price, from_year: @year, to_year: @latest_year) %>">See calculation</a>
+      <p class="mt-5 text-sm font-bold leading-snug text-ink-subtle">
+        Source: <a class="text-primary-dark underline decoration-2 underline-offset-4" href="<%= AveragePriceMonthlyCatalog.data.fetch("source_url") %>" rel="noopener noreferrer"><%= AveragePriceMonthlyCatalog.data.fetch("source") %></a>, <%= @item.series_id %>. Imported from <%= AveragePriceMonthlyCatalog.data.fetch("mirror") %>.
       </p>
     </div>
   </aside>
 </section>
 
-<section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-[#0a0a0a] sm:px-8" aria-labelledby="related-prices-heading">
-  <div class="grid gap-10 border-t-4 border-[#0a0a0a] pt-10 lg:grid-cols-[1fr_0.9fr]">
+<section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-ink sm:px-8" aria-labelledby="related-prices-heading">
+  <div class="grid gap-10 border-t-4 border-ink pt-10 lg:grid-cols-[1fr_0.9fr]">
     <section>
-      <h2 id="related-prices-heading" class="font-display text-4xl font-black text-[#cc0000]">Related historical prices</h2>
+      <h2 id="related-prices-heading" class="font-display text-4xl font-black text-secondary">Related historical prices</h2>
       <ul class="mt-5 grid gap-3 text-lg font-black sm:grid-cols-2">
         <li>
-          <a class="block border-4 border-[#0a0a0a] bg-white px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#ffd400] hover:-translate-x-1 hover:-translate-y-1 hover:text-[#cc0000] focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_page_path(@item.slug, @year) %>"><%= @item.question_name.capitalize %> prices in <%= @year %></a>
+          <a class="block border-4 border-ink bg-white px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_page_path(@item.slug, @year) %>"><%= @item.question_name.capitalize %> prices in <%= @year %></a>
         </li>
         <li>
-          <a class="block border-4 border-[#0a0a0a] bg-white px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#ffd400] hover:-translate-x-1 hover:-translate-y-1 hover:text-[#cc0000] focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_item_path(@item.slug) %>"><%= historical_price_link_label(@item) %></a>
+          <a class="block border-4 border-ink bg-white px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_item_path(@item.slug) %>"><%= historical_price_link_label(@item) %></a>
         </li>
         <% if @previous_entry %>
           <% prev_year, prev_month, = @previous_entry %>
           <li>
-            <a class="block border-4 border-[#0a0a0a] bg-white px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#ffd400] hover:-translate-x-1 hover:-translate-y-1 hover:text-[#cc0000] focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(@item.slug, prev_year, format("%02d", prev_month)) %>"><%= @item.question_name.capitalize %> prices in <%= Date::MONTHNAMES.fetch(prev_month) %> <%= prev_year %></a>
+            <a class="block border-4 border-ink bg-white px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(@item.slug, prev_year, format("%02d", prev_month)) %>"><%= @item.question_name.capitalize %> prices in <%= Date::MONTHNAMES.fetch(prev_month) %> <%= prev_year %></a>
           </li>
         <% end %>
         <% if @next_entry %>
           <% next_year, next_month, = @next_entry %>
           <li>
-            <a class="block border-4 border-[#0a0a0a] bg-white px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#ffd400] hover:-translate-x-1 hover:-translate-y-1 hover:text-[#cc0000] focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(@item.slug, next_year, format("%02d", next_month)) %>"><%= @item.question_name.capitalize %> prices in <%= Date::MONTHNAMES.fetch(next_month) %> <%= next_year %></a>
+            <a class="block border-4 border-ink bg-white px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(@item.slug, next_year, format("%02d", next_month)) %>"><%= @item.question_name.capitalize %> prices in <%= Date::MONTHNAMES.fetch(next_month) %> <%= next_year %></a>
           </li>
         <% end %>
         <li>
-          <a class="block border-4 border-[#0a0a0a] bg-white px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#ffd400] hover:-translate-x-1 hover:-translate-y-1 hover:text-[#cc0000] focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= @calculator_link.second %>"><%= @calculator_link.first %></a>
+          <a class="block border-4 border-ink bg-white px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= @calculator_link.second %>"><%= @calculator_link.first %></a>
         </li>
       </ul>
     </section>
 
     <% if @related_month_price_rows.any? %>
       <section aria-labelledby="same-month-heading">
-        <h2 id="same-month-heading" class="font-display text-4xl font-black text-[#cc0000]">Other <%= @month_name %> <%= @year %> prices</h2>
+        <h2 id="same-month-heading" class="font-display text-4xl font-black text-secondary">Other <%= @month_name %> <%= @year %> prices</h2>
         <ul class="mt-5 grid gap-3 text-lg font-black">
           <% @related_month_price_rows.each do |row| %>
             <% related_item = row.fetch(:item) %>
             <li>
-              <a class="block border-4 border-[#0a0a0a] bg-[#ffd400] px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#0a0a0a] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(related_item.slug, @year, format("%02d", @month)) %>">
+              <a class="block border-4 border-ink bg-secondary-soft px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(related_item.slug, @year, format("%02d", @month)) %>">
                 <%= related_item.question_name.capitalize %> in <%= @month_name %> <%= @year %>
-                <span class="block text-sm text-[#444]" data-nosnippet><%= number_to_currency(row.fetch(:price)) %> <%= related_item.unit %></span>
+                <span class="block text-sm text-ink-muted" data-nosnippet><%= number_to_currency(row.fetch(:price)) %> <%= related_item.unit %></span>
               </a>
             </li>
           <% end %>

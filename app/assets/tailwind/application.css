@@ -3,4 +3,82 @@
 @theme {
   --font-display: ui-serif, "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-primary: #ffd03a;
+  --color-primary-dark: #76551e;
+  --color-secondary: #1f5a3d;
+  --color-secondary-soft: #c9d9bf;
+  --color-paper: #f5f3e8;
+  --color-ink: #13251c;
+  --color-ink-muted: #46544b;
+  --color-ink-subtle: #5a675f;
+  --color-danger: #8b2e2e;
+}
+
+:root {
+  /* Data-image cursors cannot resolve CSS custom properties, so this mirrors primary and ink. */
+  --dollar-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='11' fill='%23ffd03a' stroke='%2313251c' stroke-width='3'/%3E%3Ctext x='14' y='20' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='900' fill='%2313251c'%3E%24%3C/text%3E%3C/svg%3E") 14 14;
+}
+
+html,
+body {
+  cursor: var(--dollar-cursor), auto;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role="button"] {
+  cursor: var(--dollar-cursor), pointer;
+}
+
+.dollar-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.375;
+  pointer-events: none;
+}
+
+.dollar-grid::before {
+  position: absolute;
+  inset: -12vmax;
+  content: "";
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-ink) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 7%, transparent) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176' viewBox='0 0 176 176'%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='gray' stroke-width='2' opacity='.35'/%3E%3Ctext x='22' y='29' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='gray' opacity='.41'%3E%24%3C/text%3E%3Ccircle cx='110' cy='110' r='14' fill='none' stroke='darkgray' stroke-width='2' opacity='.31'/%3E%3Ctext x='110' y='117' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='darkgray' opacity='.38'%3E%24%3C/text%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 44px 44px, 44px 44px, 176px 176px;
+  transform: rotate(-2.5deg) scale(1.08);
+  transform-origin: center;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 18%, rgb(0 0 0 / 72%) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse at 50% 38%, #000 18%, rgb(0 0 0 / 72%) 58%, transparent 100%);
+}
+
+.dollar-grid::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(circle at 12% 16%, color-mix(in srgb, var(--color-secondary-soft) 18%, transparent) 0 4rem, transparent 4.1rem),
+    radial-gradient(circle at 91% 45%, color-mix(in srgb, var(--color-secondary) 7%, transparent) 0 6rem, transparent 6.1rem),
+    radial-gradient(circle at 18% 88%, color-mix(in srgb, var(--color-primary) 7%, transparent) 0 7rem, transparent 7.1rem);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  .dollar-grid::before {
+    background-size: 36px 36px, 36px 36px, 144px 144px;
+    opacity: 0.78;
+  }
+}
+
+@media (forced-colors: active), print {
+  .dollar-grid {
+    display: none;
+  }
 }

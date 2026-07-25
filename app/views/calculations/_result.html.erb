@@ -1,5 +1,5 @@
 <% if @error %>
-  <div class="border-b-4 border-[#0a0a0a] bg-[#cc0000] p-4 font-bold text-white sm:p-5" role="alert">
+  <div class="border-b-4 border-ink bg-danger p-4 font-bold text-white sm:p-5" role="alert">
     <p><strong>That didn't work:</strong> <%= @error %></p>
   </div>
 <% elsif @result %>
@@ -18,29 +18,30 @@
   } %>
 
   <div
-    class="border-b-4 border-[#0a0a0a] bg-[#ffd400] p-4 text-center sm:p-5"
+    class="border-b-4 border-ink bg-primary p-6 text-center shadow-[inset_0_-6px_0_var(--color-primary-dark)] sm:p-8"
     role="status"
     aria-live="polite"
     data-controller="analytics"
     data-analytics-event-name-value="calculation_completed"
     data-analytics-params-value="<%= analytics_params.to_json %>"
   >
-    <p class="font-display text-lg font-black leading-tight text-[#0a0a0a] sm:text-xl">
-      <span class="text-[#cc0000]"><%= @result.amount_formatted %></span>
+    <p class="mb-3 text-xs font-black uppercase tracking-[0.18em] text-ink">Calculated result</p>
+    <p class="font-display text-xl font-black leading-tight text-ink sm:text-2xl">
+      <span class="text-ink"><%= @result.amount_formatted %></span>
       <span class="italic">in <strong><%= @result.from_year %></strong> is like spending</span>
     </p>
     <p class="leading-none">
-      <span class="my-2 inline-block break-words font-display text-6xl font-black leading-none tracking-tight text-[#1a56db] sm:text-7xl"><%= @result.converted_formatted %></span>
+      <span class="my-3 inline-block break-words font-display text-7xl font-black leading-none tracking-tight text-ink sm:text-8xl"><%= @result.converted_formatted %></span>
     </p>
-    <p class="font-display text-lg font-black italic">in <strong><%= @result.to_year %></strong>.</p>
-    <p class="mt-2 text-sm font-black sm:text-base"><%= @result.cumulative_inflation_text %></p>
+    <p class="font-display text-xl font-black italic sm:text-2xl">in <strong><%= @result.to_year %></strong>.</p>
+    <p class="mt-3 text-base font-black sm:text-lg"><%= @result.cumulative_inflation_text %></p>
     <% [@result.from_year, @result.to_year].uniq.each do |year| %>
       <% if CpiCalculator.provisional_year?(year) %>
-        <p class="mt-1 text-xs font-bold text-[#444]"><%= CpiCalculator.provisional_year_note(year) %></p>
+        <p class="mt-1 text-xs font-bold text-ink-muted"><%= CpiCalculator.provisional_year_note(year) %></p>
       <% end %>
     <% end %>
-    <p class="mt-2 text-xs font-bold">
-      <a class="text-[#1a56db] underline decoration-2 underline-offset-4 hover:text-[#cc0000]" href="<%= calculation_path(amount: @result.amount, from_year: @result.from_year, to_year: @result.to_year) %>" data-turbo-frame="_top">Permalink to this calculation</a>
+    <p class="mt-3 text-xs font-bold">
+      <a class="text-ink underline decoration-2 underline-offset-4 hover:no-underline" href="<%= calculation_path(amount: @result.amount, from_year: @result.from_year, to_year: @result.to_year) %>" data-turbo-frame="_top">Permalink to this calculation</a>
     </p>
   </div>
   <%= render "sponsor_slot" %>

@@ -5,7 +5,7 @@
     <title><%= content_for?(:title) ? content_for(:title) : page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= meta_description %>">
-    <meta name="theme-color" content="#CC0000">
+    <meta name="theme-color" content="#FFD03A">
     <meta name="application-name" content="Fiat Watch">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -49,53 +49,34 @@
     </script>
 
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
-    <style>
-      :root {
-        --dollar-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='11' fill='%23ffd400' stroke='%230a0a0a' stroke-width='3'/%3E%3Ctext x='14' y='20' text-anchor='middle' font-family='Arial,sans-serif' font-size='18' font-weight='900' fill='%23cc0000'%3E%24%3C/text%3E%3C/svg%3E") 14 14;
-      }
-
-      html,
-      body {
-        cursor: var(--dollar-cursor), auto;
-      }
-
-      a,
-      button,
-      input,
-      select,
-      textarea,
-      label,
-      [role="button"] {
-        cursor: var(--dollar-cursor), pointer;
-      }
-    </style>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen bg-[#faf7f2] text-[#0a0a0a] antialiased selection:bg-[#ffd400] selection:text-[#0a0a0a]">
-    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#0a0a0a] focus:px-4 focus:py-3 focus:font-extrabold focus:text-white focus:outline focus:outline-4 focus:outline-[#1a56db]" href="#main">Skip to calculator</a>
+  <body class="min-h-screen bg-paper text-ink antialiased selection:bg-secondary-soft selection:text-ink">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:font-extrabold focus:text-white focus:outline focus:outline-4 focus:outline-primary" href="#main">Skip to calculator</a>
+    <div class="dollar-grid" aria-hidden="true"></div>
 
-    <header class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 pb-4 pt-8 sm:px-8" role="banner">
+    <header class="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 pb-4 pt-8 sm:px-8" role="banner">
       <a class="group inline-flex w-fit items-baseline gap-1 font-display text-4xl font-black leading-none no-underline sm:text-5xl" href="/" aria-label="Fiat Watch — home">
-        <span class="text-[#cc0000] group-hover:text-[#0a0a0a]">fiat</span><span class="-rotate-1 bg-[#ffd400] px-2 text-[#0a0a0a] shadow-[5px_5px_0_#0a0a0a]">watch</span><span class="text-[#1a56db]">.</span>
+        <span class="text-secondary group-hover:text-ink">fiat</span><span class="-rotate-1 bg-primary px-2 text-ink shadow-[5px_5px_0_var(--color-ink)]">watch</span><span class="text-secondary">.</span>
       </a>
-      <p class="max-w-xl text-lg font-semibold text-[#444]">An inflation calculator from the U.S. BLS Consumer Price Index.</p>
+      <p class="max-w-xl text-lg font-semibold text-ink-muted">Financial tools for understanding prices, value, and purchasing power.</p>
     </header>
 
-    <main id="main" class="relative overflow-hidden" role="main">
+    <main id="main" class="relative z-10 overflow-hidden" role="main">
       <%= yield %>
     </main>
 
-    <footer class="mx-auto mt-24 w-full max-w-7xl border-t-4 border-[#0a0a0a] px-5 py-8 text-sm font-semibold text-[#444] sm:px-8" role="contentinfo">
+    <footer class="relative z-10 mx-auto mt-24 w-full max-w-7xl border-t-4 border-ink px-5 py-8 text-sm font-semibold text-ink-muted sm:px-8" role="contentinfo">
       <p>
-        Data: <a class="font-extrabold text-[#1a56db] underline decoration-2 underline-offset-4 hover:text-[#cc0000]" href="https://www.bls.gov/cpi/" rel="noopener noreferrer">U.S. Bureau of Labor Statistics — CPI-U</a>.
+        Data: <a class="font-extrabold text-primary-dark underline decoration-2 underline-offset-4 hover:text-secondary" href="https://www.bls.gov/cpi/" rel="noopener noreferrer">U.S. Bureau of Labor Statistics — CPI-U</a>.
         Series CUUR0000SA0, base period 1982–84 = 100.
         Coverage: <%= CpiCalculator.earliest_year %>–<%= CpiCalculator.latest_year %>.
         <% if CpiCalculator.provisional_year?(CpiCalculator.latest_year) %>
           <%= CpiCalculator.provisional_year_note(CpiCalculator.latest_year) %>
         <% end %>
       </p>
-      <p class="mt-3">Built with <a class="font-extrabold text-[#cc0000] underline decoration-2 underline-offset-4 hover:text-[#1a56db]" href="https://rubyonrails.org" rel="noopener noreferrer">Ruby on Rails</a> &amp; Hotwire.</p>
+      <p class="mt-3">Built with <a class="font-extrabold text-secondary underline decoration-2 underline-offset-4 hover:text-primary-dark" href="https://rubyonrails.org" rel="noopener noreferrer">Ruby on Rails</a> &amp; Hotwire.</p>
     </footer>
   </body>
 </html>

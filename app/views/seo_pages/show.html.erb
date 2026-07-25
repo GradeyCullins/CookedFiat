@@ -17,90 +17,90 @@
 
 <section class="mx-auto grid min-h-[calc(100svh-11rem)] w-full max-w-7xl content-center gap-6 px-5 py-6 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-8">
   <div>
-    <p class="w-fit -rotate-1 bg-[#ffd400] px-3 py-2 font-display text-base font-black uppercase text-[#0a0a0a] shadow-[5px_5px_0_#0a0a0a] sm:text-xl">Fiat Watch</p>
-    <h1 class="mt-5 max-w-4xl font-display text-5xl font-black leading-[0.94] text-[#cc0000] sm:text-7xl lg:text-8xl"><%= @page.fetch(:heading) %></h1>
-    <p class="mt-5 max-w-3xl text-xl font-black leading-snug text-[#0a0a0a] sm:text-2xl"><%= @page.fetch(:intro) %></p>
+    <p class="w-fit -rotate-1 bg-secondary-soft px-3 py-2 font-display text-base font-black uppercase text-ink shadow-[5px_5px_0_var(--color-ink)] sm:text-xl">Fiat Watch</p>
+    <h1 class="mt-5 max-w-4xl font-display text-5xl font-black leading-[0.94] text-secondary sm:text-7xl lg:text-8xl"><%= @page.fetch(:heading) %></h1>
+    <p class="mt-5 max-w-3xl text-xl font-black leading-snug text-ink sm:text-2xl"><%= @page.fetch(:intro) %></p>
   </div>
 
-  <aside class="border-4 border-[#0a0a0a] bg-white p-5 shadow-[10px_10px_0_#1a56db] sm:p-6">
-    <h2 class="font-display text-4xl font-black text-[#0a0a0a]">Compare any amount</h2>
-    <p class="mt-3 text-lg font-semibold leading-snug text-[#444]">
+  <aside class="border-4 border-ink bg-white p-5 shadow-[10px_10px_0_var(--color-primary)] sm:p-6">
+    <h2 class="font-display text-4xl font-black text-ink">Compare any amount</h2>
+    <p class="mt-3 text-lg font-semibold leading-snug text-ink-muted">
       Uses annual CPI-U data from the U.S. Bureau of Labor Statistics.
     </p>
-    <ul class="mt-5 grid gap-3 text-base font-black text-[#0a0a0a] sm:grid-cols-3 lg:grid-cols-1">
+    <ul class="mt-5 grid gap-3 text-base font-black text-ink sm:grid-cols-3 lg:grid-cols-1">
       <% @page.fetch(:examples).each do |example| %>
-        <li class="border-4 border-[#0a0a0a] bg-[#ffd400] px-4 py-3 shadow-[5px_5px_0_#0a0a0a]"><%= example %></li>
+        <li class="border-4 border-ink bg-secondary-soft px-4 py-3 shadow-[5px_5px_0_var(--color-ink)]"><%= example %></li>
       <% end %>
     </ul>
-    <a class="mt-5 inline-flex border-4 border-[#0a0a0a] bg-[#0a0a0a] px-5 py-3 font-display text-xl font-black uppercase text-[#ffd400] shadow-[6px_6px_0_#cc0000] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= root_path(anchor: "calc-heading") %>">Open calculator</a>
+    <a class="mt-5 inline-flex border-4 border-ink bg-ink px-5 py-3 font-display text-xl font-black uppercase text-secondary-soft shadow-[6px_6px_0_var(--color-secondary)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= root_path(anchor: "calc-heading") %>">Open calculator</a>
   </aside>
 </section>
 
-<section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-[#0a0a0a] sm:px-8">
-  <div class="grid gap-10 border-t-4 border-[#0a0a0a] pt-10 lg:grid-cols-[1fr_0.9fr]">
+<section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-ink sm:px-8">
+  <div class="grid gap-10 border-t-4 border-ink pt-10 lg:grid-cols-[1fr_0.9fr]">
     <section aria-labelledby="use-cases-heading">
-      <h2 id="use-cases-heading" class="font-display text-4xl font-black text-[#cc0000]">When to use this calculator</h2>
+      <h2 id="use-cases-heading" class="font-display text-4xl font-black text-secondary">When to use this calculator</h2>
       <ul class="mt-5 grid gap-3 text-lg font-bold leading-snug">
         <% @page.fetch(:use_cases).each do |use_case| %>
-          <li class="border-l-4 border-[#1a56db] bg-white py-2 pl-4"><%= use_case %></li>
+          <li class="border-l-4 border-primary bg-white py-2 pl-4"><%= use_case %></li>
         <% end %>
       </ul>
-      <p class="mt-5 text-lg font-semibold leading-relaxed text-[#444]">
+      <p class="mt-5 text-lg font-semibold leading-relaxed text-ink-muted">
         Need a different amount or year? Use the
-        <a class="font-black text-[#1a56db] underline decoration-2 underline-offset-4 hover:text-[#cc0000]" href="<%= root_path(anchor: "calc-heading") %>">full CPI inflation calculator</a>
+        <a class="font-black text-primary-dark underline decoration-2 underline-offset-4 hover:text-secondary" href="<%= root_path(anchor: "calc-heading") %>">full CPI inflation calculator</a>
         to compare any U.S. dollar amount from <%= CpiCalculator.earliest_year %> through <%= CpiCalculator.latest_year %>.
       </p>
     </section>
 
     <section aria-labelledby="examples-heading">
-      <h2 id="examples-heading" class="font-display text-4xl font-black text-[#cc0000]">Example searches</h2>
-      <p class="mt-4 text-lg font-semibold leading-relaxed text-[#444]">
+      <h2 id="examples-heading" class="font-display text-4xl font-black text-secondary">Example searches</h2>
+      <p class="mt-4 text-lg font-semibold leading-relaxed text-ink-muted">
         These examples all use annual CPI-U data from the U.S. Bureau of Labor Statistics.
       </p>
       <ul class="mt-5 grid gap-3 text-base font-black sm:grid-cols-3 lg:grid-cols-1">
         <% @page.fetch(:examples).each do |example| %>
           <li>
-            <a class="block border-4 border-[#0a0a0a] bg-[#ffd400] px-4 py-3 text-[#0a0a0a] shadow-[5px_5px_0_#0a0a0a] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= root_path(anchor: "calc-heading") %>"><%= example %></a>
+            <a class="block border-4 border-ink bg-secondary-soft px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= root_path(anchor: "calc-heading") %>"><%= example %></a>
           </li>
         <% end %>
       </ul>
     </section>
   </div>
 
-  <section class="mt-12 border-t-4 border-[#0a0a0a] pt-10" aria-labelledby="faq-heading">
-    <h2 id="faq-heading" class="font-display text-4xl font-black text-[#cc0000]">Frequently asked questions</h2>
+  <section class="mt-12 border-t-4 border-ink pt-10" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="font-display text-4xl font-black text-secondary">Frequently asked questions</h2>
     <dl class="mt-5 grid gap-6 lg:grid-cols-3">
       <% @page.fetch(:faq).each do |entry| %>
         <div>
           <dt class="text-xl font-black leading-snug"><%= entry.fetch(:question) %></dt>
-          <dd class="mt-2 text-base font-semibold leading-relaxed text-[#444]"><%= entry.fetch(:answer) %></dd>
+          <dd class="mt-2 text-base font-semibold leading-relaxed text-ink-muted"><%= entry.fetch(:answer) %></dd>
         </div>
       <% end %>
     </dl>
   </section>
 
   <% if @historical_price_items.any? %>
-    <section class="mt-12 border-t-4 border-[#0a0a0a] pt-10" aria-labelledby="historical-prices-heading">
-      <h2 id="historical-prices-heading" class="font-display text-4xl font-black text-[#cc0000]">Historical prices</h2>
-      <p class="mt-4 text-lg font-semibold leading-relaxed text-[#444]">
+    <section class="mt-12 border-t-4 border-ink pt-10" aria-labelledby="historical-prices-heading">
+      <h2 id="historical-prices-heading" class="font-display text-4xl font-black text-secondary">Historical prices</h2>
+      <p class="mt-4 text-lg font-semibold leading-relaxed text-ink-muted">
         Browse BLS average price pages for item-specific year comparisons.
       </p>
       <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <% @historical_price_items.each do |item| %>
           <li>
-            <a class="block border-4 border-[#0a0a0a] bg-[#ffd400] px-4 py-3 font-black text-[#0a0a0a] shadow-[5px_5px_0_#0a0a0a] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_item_path(item.slug) %>"><%= historical_price_link_label(item) %></a>
+            <a class="block border-4 border-ink bg-secondary-soft px-4 py-3 font-black text-ink shadow-[5px_5px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_item_path(item.slug) %>"><%= historical_price_link_label(item) %></a>
           </li>
         <% end %>
       </ul>
     </section>
   <% end %>
 
-  <section class="mt-12 border-t-4 border-[#0a0a0a] pt-10" aria-labelledby="related-calculators-heading">
-    <h2 id="related-calculators-heading" class="font-display text-4xl font-black text-[#cc0000]">More CPI calculators</h2>
+  <section class="mt-12 border-t-4 border-ink pt-10" aria-labelledby="related-calculators-heading">
+    <h2 id="related-calculators-heading" class="font-display text-4xl font-black text-secondary">More CPI calculators</h2>
     <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <% calculator_page_links.reject { |_, path| path == @page.fetch(:path) }.each do |label, path| %>
         <li>
-          <a class="block border-4 border-[#0a0a0a] bg-white px-4 py-3 font-black text-[#0a0a0a] shadow-[5px_5px_0_#ffd400] hover:-translate-x-1 hover:-translate-y-1 hover:text-[#cc0000] focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= path %>"><%= label %></a>
+          <a class="block border-4 border-ink bg-white px-4 py-3 font-black text-ink shadow-[5px_5px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= path %>"><%= label %></a>
         </li>
       <% end %>
     </ul>
