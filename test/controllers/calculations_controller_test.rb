@@ -56,7 +56,7 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-analytics-params-value*=?]", '"from_year":2000'
     assert_select "[data-analytics-params-value*=?]", '"to_year":' + CpiCalculator.latest_year.to_s
     assert_select "#calculator-panel > turbo-frame#result" do
-      assert_select "[role=?]", "status" do
+      assert_select ".result-shimmer[role=?]", "status" do
         assert_select "p", text: "Calculated result"
       end
     end

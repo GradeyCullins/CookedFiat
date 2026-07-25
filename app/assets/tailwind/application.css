@@ -34,6 +34,47 @@ label,
   cursor: var(--dollar-cursor), pointer;
 }
 
+@keyframes result-shimmer-sweep {
+  0%,
+  18% {
+    transform: translateX(-110%);
+  }
+
+  62%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+.result-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.result-shimmer::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    color-mix(in srgb, var(--color-paper) 32%, transparent) 43%,
+    color-mix(in srgb, var(--color-paper) 72%, transparent) 50%,
+    color-mix(in srgb, var(--color-paper) 32%, transparent) 57%,
+    transparent 76%
+  );
+  transform: translateX(-110%);
+  animation: result-shimmer-sweep 3.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+.result-shimmer > * {
+  position: relative;
+  z-index: 1;
+}
+
 .dollar-grid {
   position: fixed;
   inset: 0;
@@ -79,6 +120,16 @@ label,
 
 @media (forced-colors: active), print {
   .dollar-grid {
+    display: none;
+  }
+
+  .result-shimmer::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-shimmer::before {
     display: none;
   }
 }
