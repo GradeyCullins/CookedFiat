@@ -39,7 +39,7 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "successful calculation renders analytics event data and sponsor slot" do
+  test "successful calculation renders analytics event data without sponsor slot" do
     get calculation_path, params: { amount: "100", from_year: "2000", to_year: CpiCalculator.latest_year }
 
     assert_response :success
@@ -50,15 +50,33 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-analytics-params-value*=?]", '"from_year":2000'
     assert_select "[data-analytics-params-value*=?]", '"to_year":' + CpiCalculator.latest_year.to_s
     assert_select "#calculator-panel > turbo-frame#result" do
-      assert_select ".result-shimmer[role=?]", "status" do
-        assert_select "p", text: "Calculated result"
+      assert_select "[role=?]", "status" do
+        assert_select "p", text: "Calculated result", count: 0
+        assert_select "p", text: /is like spending/, count: 0
+        assert_select "p", text: /\Ain #{CpiCalculator.latest_year}\.\z/, count: 0
+        assert_select ".calculation-result-value.w-full.bg-primary" do
+          assert_select "span", text: "Then · 2000"
+          assert_select "span", text: "$100.00"
+          assert_select "span", text: "Now · #{CpiCalculator.latest_year}"
+          assert_select "strong.font-black", text: CpiCalculator.convert(amount: 100, from_year: 2000, to_year: CpiCalculator.latest_year).converted_formatted, count: 1
+          assert_select "[aria-hidden=?]", "true", text: "→"
+        end
+        assert_select "figure[data-controller=?]", "price-chart", count: 1 do |charts|
+          chart = charts.first
+          years = JSON.parse(chart["data-price-chart-years-value"])
+          prices = JSON.parse(chart["data-price-chart-prices-value"])
+
+          assert_equal 2000, years.first
+          assert_equal CpiCalculator.latest_year, years.last
+          assert_in_delta 100, prices.first
+          assert_in_delta CpiCalculator.convert(amount: 100, from_year: 2000, to_year: CpiCalculator.latest_year).converted, prices.last
+          assert_select "figcaption", text: /Prices rose/
+          assert_select "canvas[data-price-chart-target=?][role=?]", "canvas", "img", count: 1
+        end
       end
     end
     assert_select "turbo-frame#result[autoscroll]", count: 0
-    assert_select "aside[aria-label=?]", "Advertising" do
-      assert_select "p", text: "Your ad here"
-      assert_select "a[href^=?]", "mailto:ads@fiat.watch"
-    end
+    assert_select "aside[aria-label=?]", "Advertising", count: 0
   end
 
   test "invalid calculation does not render success analytics or sponsor slot" do

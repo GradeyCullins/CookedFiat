@@ -112,6 +112,17 @@ class CpiCalculator
       format_usd(converted)
     end
 
+    def price_history
+      step = to_year >= from_year ? 1 : -1
+
+      from_year.step(to_year, step).map do |year|
+        {
+          year: year,
+          price: amount * (CpiCalculator.cpi_for(year) / from_cpi)
+        }
+      end
+    end
+
     private
 
     def format_usd(value)
