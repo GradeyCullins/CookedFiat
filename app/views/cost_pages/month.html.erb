@@ -29,7 +29,7 @@
 </section>
 
 <section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-ink sm:px-8" aria-labelledby="related-prices-heading">
-  <div class="grid gap-10 border-t-4 border-ink pt-10 lg:grid-cols-[1fr_0.9fr]">
+  <div class="border-t-4 border-ink pt-10">
     <section>
       <h2 id="related-prices-heading" class="font-display text-4xl font-black text-secondary">Related historical prices</h2>
       <ul class="mt-5 grid gap-3 text-lg font-black sm:grid-cols-2">
@@ -56,22 +56,5 @@
         </li>
       </ul>
     </section>
-
-    <% if @related_month_price_rows.any? %>
-      <section aria-labelledby="same-month-heading">
-        <h2 id="same-month-heading" class="font-display text-4xl font-black text-secondary">Other <%= @month_name %> <%= @year %> prices</h2>
-        <ul class="mt-5 grid gap-3 text-lg font-black">
-          <% @related_month_price_rows.each do |row| %>
-            <% related_item = row.fetch(:item) %>
-            <li>
-              <a class="block border-4 border-ink bg-secondary-soft px-4 py-3 text-ink shadow-[5px_5px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_month_page_path(related_item.slug, @year, format("%02d", @month)) %>">
-                <%= related_item.question_name.capitalize %> in <%= @month_name %> <%= @year %>
-                <span class="block text-sm text-ink-muted" data-nosnippet><%= number_to_currency(row.fetch(:price)) %> <%= related_item.unit %></span>
-              </a>
-            </li>
-          <% end %>
-        </ul>
-      </section>
-    <% end %>
   </div>
 </section>

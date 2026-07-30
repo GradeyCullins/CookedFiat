@@ -34,14 +34,8 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     ].each do |path|
       assert_select "a[href=?]", path
     end
-    [
-      cost_item_path("gas"),
-      cost_item_path("eggs"),
-      cost_item_path("bread"),
-      cost_item_path("milk"),
-      cost_item_path("ground-beef")
-    ].each do |path|
-      assert_select "a[href=?]", path
+    AveragePriceProducts.all.each do |product|
+      assert_select "a[href=?]", cost_item_path(product.slug), text: "Historical #{product.price_name} prices"
     end
   end
 

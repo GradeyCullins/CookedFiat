@@ -12,14 +12,6 @@ module ApplicationHelper
     [ "College tuition inflation calculator", :college_tuition_inflation_calculator_path ],
     [ "Minimum wage inflation calculator", :minimum_wage_inflation_calculator_path ]
   ].freeze
-  HISTORICAL_PRICE_LINK_LABELS = {
-    "gas" => "Historical gas prices",
-    "eggs" => "Historical egg prices",
-    "bread" => "Historical bread prices",
-    "milk" => "Historical milk prices",
-    "ground-beef" => "Historical ground beef prices"
-  }.freeze
-
   def page_title
     @page_title.presence || DEFAULT_PAGE_TITLE
   end
@@ -51,6 +43,6 @@ module ApplicationHelper
   end
 
   def historical_price_link_label(item)
-    HISTORICAL_PRICE_LINK_LABELS.fetch(item.slug)
+    item.historical_label
   end
 end

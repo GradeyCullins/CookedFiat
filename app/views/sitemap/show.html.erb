@@ -25,22 +25,13 @@
 
     <section class="border-4 border-ink bg-primary p-5 shadow-[10px_10px_0_var(--color-secondary)] sm:p-6">
       <h2 class="font-display text-4xl font-black text-ink">Historical costs</h2>
-      <div class="mt-5 grid gap-5 sm:grid-cols-2">
-        <% @cost_pages.each do |item, entries| %>
-          <div>
-            <h3 class="font-display text-2xl font-black text-secondary">
-              <a class="underline decoration-2 underline-offset-4 hover:text-primary-dark" href="<%= cost_item_path(item.slug) %>"><%= historical_price_link_label(item) %></a>
-            </h3>
-            <ul class="mt-3 flex flex-wrap gap-2 text-base font-black">
-              <% entries.each do |_entry_item, year, _price| %>
-                <li>
-                  <a class="inline-flex border-4 border-ink bg-white px-3 py-2 shadow-[4px_4px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_page_path(item.slug, year) %>"><%= year %></a>
-                </li>
-              <% end %>
-            </ul>
-          </div>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+        <% @cost_pages.each do |item| %>
+          <li>
+            <a class="block border-4 border-ink bg-white px-4 py-3 font-black text-ink shadow-[5px_5px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_item_path(item.slug) %>"><%= historical_price_link_label(item) %></a>
+          </li>
         <% end %>
-      </div>
+      </ul>
     </section>
   </div>
 </section>

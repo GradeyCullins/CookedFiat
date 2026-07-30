@@ -19,8 +19,8 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href*=?]", calculation_path
     assert_select "a[href=?]", cost_item_path("gas"), text: "Historical gas prices"
     assert_select "a[href=?]", cost_page_path("gas", 1981), text: "Gas prices in 1981"
-    assert_select "a[href=?]", cost_page_path("eggs", 1980)
-    assert_select "a[href=?]", cost_page_path("bread", 1980)
+    assert_select "a[href=?]", cost_page_path("eggs", 1980), count: 0
+    assert_select "a[href=?]", cost_page_path("bread", 1980), count: 0
     assert_select "a[href=?]", gas_inflation_calculator_path, text: "Gas inflation calculator"
     assert_select "p", /APU000074714/
   end
@@ -44,13 +44,13 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Historical gas prices by year"
     assert_select "a[href=?]", cost_page_path("gas", 1980), text: /Gas in 1980/
     assert_select "a[href=?]", cost_page_path("gas", 2025), text: /Gas in 2025/
-    assert_select "a[href=?]", cost_item_path("eggs"), text: "Historical egg prices"
+    assert_select "a[href=?]", cost_item_path("eggs"), count: 0
     assert_select "a[href=?]", gas_inflation_calculator_path, text: "Gas inflation calculator"
     assert_select "span[data-nosnippet]", text: "$1.25 per gallon"
   end
 
   test "unknown cost item hub returns not found" do
-    get cost_item_path("coffee")
+    get cost_item_path("not-a-product")
 
     assert_response :not_found
   end
@@ -80,7 +80,7 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", cost_item_path("gas"), text: "Historical gas prices"
     assert_select "a[href=?]", cost_month_page_path("gas", 2015, "02"), text: "Gas prices in February 2015"
     assert_select "a[href=?]", cost_month_page_path("gas", 2015, "04"), text: "Gas prices in April 2015"
-    assert_select "a[href=?]", cost_month_page_path("eggs", 2015, "03")
+    assert_select "a[href=?]", cost_month_page_path("eggs", 2015, "03"), count: 0
     assert_select "a[href=?]", gas_inflation_calculator_path, text: "Gas inflation calculator"
   end
 
@@ -102,5 +102,28 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     get cost_month_page_path("milk", 1980, "01")
 
     assert_response :not_found
+  end
+
+  test "new food product renders annual and monthly history" do
+    get cost_page_path("coffee", 2020)
+
+    assert_response :success
+    assert_select "h1", "How much did ground coffee cost in 2020?"
+    assert_select "p", /Ground coffee averaged \$4\.43 per pound in 2020/
+    assert_select "a[href=?]", grocery_inflation_calculator_path, text: "Grocery inflation calculator"
+
+    get cost_month_page_path("coffee", 2020, "01")
+
+    assert_response :success
+    assert_select "h1", "How much did ground coffee cost in January 2020?"
+    assert_select "p", /Ground coffee averaged \$4\.17 per pound in January 2020/
+  end
+
+  test "household energy product links to the general calculator" do
+    get cost_page_path("electricity", 2020)
+
+    assert_response :success
+    assert_select "h1", "How much did electricity cost in 2020?"
+    assert_select "a[href=?]", root_path, text: "US inflation calculator"
   end
 end

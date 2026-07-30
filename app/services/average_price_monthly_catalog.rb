@@ -3,7 +3,7 @@ require "json"
 class AveragePriceMonthlyCatalog
   DATA_PATH = Rails.root.join("db", "average_price_monthly_data.json")
 
-  Item = Data.define(:slug, :name, :item_name, :question_name, :unit, :series_id, :series_name, :months) do
+  Item = Data.define(:slug, :name, :item_name, :question_name, :price_name, :unit, :calculator, :series_id, :series_name, :months) do
     def price_for(year, month)
       months.fetch(year.to_i).fetch(month.to_i)
     end
@@ -17,6 +17,10 @@ class AveragePriceMonthlyCatalog
         months.fetch(year).keys.sort.map { |month| [ year, month, months.fetch(year).fetch(month) ] }
       end
     end
+
+    def historical_label
+      "Historical #{price_name} prices"
+    end
   end
 
   class << self
@@ -25,13 +29,16 @@ class AveragePriceMonthlyCatalog
     end
 
     def find(slug)
+      product = AveragePriceProducts.find(slug)
       item_data = items.fetch(slug)
       Item.new(
         slug: slug,
-        name: item_data.fetch("name"),
-        item_name: item_data.fetch("item_name"),
-        question_name: item_data.fetch("question_name"),
-        unit: item_data.fetch("unit"),
+        name: product.name,
+        item_name: product.name,
+        question_name: product.name,
+        price_name: product.price_name,
+        unit: product.unit,
+        calculator: product.calculator,
         series_id: item_data.fetch("series_id"),
         series_name: item_data.fetch("series_name"),
         months: item_data.fetch("months").each_with_object({}) { |(year, month_hash), acc|
@@ -41,7 +48,7 @@ class AveragePriceMonthlyCatalog
     end
 
     def all
-      items.keys.map { |slug| find(slug) }
+      AveragePriceProducts.all.map { |product| find(product.slug) }
     end
 
     def find_price(slug:, year:, month:)
@@ -50,6 +57,10 @@ class AveragePriceMonthlyCatalog
       [ item, price ]
     rescue KeyError
       nil
+    end
+
+    def reload!
+      @data = nil
     end
 
     private

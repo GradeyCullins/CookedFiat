@@ -1,12 +1,4 @@
 class CostPagesController < ApplicationController
-  PRICE_SUBJECTS = {
-    "gas" => "gas",
-    "eggs" => "egg",
-    "bread" => "bread",
-    "milk" => "milk",
-    "ground-beef" => "ground beef"
-  }.freeze
-
   def index
     @item = find_item(params[:item])
     @latest_year = CpiCalculator.latest_year
@@ -18,7 +10,6 @@ class CostPagesController < ApplicationController
       }
     end
     @calculator_link = calculator_link_for(@item)
-    @related_items = AveragePriceCatalog.all.reject { |item| item.slug == @item.slug }
     @historical_heading = "Historical #{price_subject(@item)} prices by year"
     @page_title = "Historical #{price_subject(@item).titleize} Prices by Year | Fiat Watch"
     @meta_description = "Browse BLS average #{price_subject(@item)} prices by year. See historical #{@item.question_name} costs and inflation-adjusted values in #{@latest_year} dollars."
@@ -34,7 +25,6 @@ class CostPagesController < ApplicationController
     @latest_year = CpiCalculator.latest_year
     @inflation_result = CpiCalculator.convert(amount: @year_price, from_year: @year, to_year: @latest_year)
     @previous_entry, @next_entry = neighboring_entries(@item, @year)
-    @related_price_rows = related_price_rows(@item, @year)
     @month_rows = month_rows_for_year(@item, @year)
     @calculator_link = calculator_link_for(@item)
     @page_title = "How Much Did #{@item.question_name.titleize} Cost in #{@year}? | Fiat Watch"
@@ -53,7 +43,6 @@ class CostPagesController < ApplicationController
     @latest_year = CpiCalculator.latest_year
     @inflation_result = CpiCalculator.convert(amount: @month_price, from_year: @year, to_year: @latest_year)
     @previous_entry, @next_entry = neighboring_month_entries(@item, @year, @month)
-    @related_month_price_rows = related_month_price_rows(@item, @year, @month)
     @calculator_link = calculator_link_for(@item)
     @page_title = "How Much Did #{@item.question_name.titleize} Cost in #{@month_name} #{@year}? | Fiat Watch"
     @meta_description = "See the BLS average price of #{@item.question_name} in #{@month_name} #{@year}, the original source data, and its inflation-adjusted value in #{@latest_year} dollars."
@@ -69,7 +58,7 @@ class CostPagesController < ApplicationController
   end
 
   def price_subject(item)
-    PRICE_SUBJECTS.fetch(item.slug)
+    item.price_name
   end
 
   def neighboring_entries(item, year)
@@ -86,17 +75,6 @@ class CostPagesController < ApplicationController
     return unless index&.positive?
 
     entries[index - 1]
-  end
-
-  def related_price_rows(item, year)
-    AveragePriceCatalog.all.filter_map do |related_item|
-      next if related_item.slug == item.slug
-
-      price = related_item.years[year]
-      next unless price
-
-      { item: related_item, price: price }
-    end
   end
 
   def month_rows_for_year(item, year)
@@ -122,22 +100,14 @@ class CostPagesController < ApplicationController
     ]
   end
 
-  def related_month_price_rows(item, year, month)
-    AveragePriceMonthlyCatalog.all.filter_map do |related_item|
-      next if related_item.slug == item.slug
-
-      price = related_item.months.dig(year, month)
-      next unless price
-
-      { item: related_item, price: price }
-    end
-  end
-
   def calculator_link_for(item)
-    if item.slug == "gas"
+    case item.calculator
+    when "gas"
       [ "Gas inflation calculator", gas_inflation_calculator_path ]
-    else
+    when "grocery"
       [ "Grocery inflation calculator", grocery_inflation_calculator_path ]
+    else
+      [ "US inflation calculator", root_path ]
     end
   end
 end

@@ -3,13 +3,17 @@ require "json"
 class AveragePriceCatalog
   DATA_PATH = Rails.root.join("db", "average_price_data.json")
 
-  Item = Data.define(:slug, :name, :item_name, :question_name, :unit, :series_id, :series_name, :years) do
+  Item = Data.define(:slug, :name, :item_name, :question_name, :price_name, :unit, :calculator, :series_id, :series_name, :years) do
     def price_for(year)
       years.fetch(year.to_i)
     end
 
     def entries
       years.keys.sort.map { |year| [ year, years.fetch(year) ] }
+    end
+
+    def historical_label
+      "Historical #{price_name} prices"
     end
   end
 
@@ -31,13 +35,16 @@ class AveragePriceCatalog
     end
 
     def find(slug)
+      product = AveragePriceProducts.find(slug)
       item_data = items.fetch(slug)
       Item.new(
         slug: slug,
-        name: item_data.fetch("name"),
-        item_name: item_data.fetch("item_name"),
-        question_name: item_data.fetch("question_name"),
-        unit: item_data.fetch("unit"),
+        name: product.name,
+        item_name: product.name,
+        question_name: product.name,
+        price_name: product.price_name,
+        unit: product.unit,
+        calculator: product.calculator,
         series_id: item_data.fetch("series_id"),
         series_name: item_data.fetch("series_name"),
         years: item_data.fetch("years").transform_keys(&:to_i)
@@ -45,7 +52,7 @@ class AveragePriceCatalog
     end
 
     def all
-      items.keys.map { |slug| find(slug) }
+      AveragePriceProducts.all.map { |product| find(product.slug) }
     end
 
     def find_price(slug:, year:)
@@ -57,10 +64,13 @@ class AveragePriceCatalog
     end
 
     def entries
-      items.keys.flat_map do |slug|
-        item = find(slug)
+      all.flat_map do |item|
         item.entries.map { |year, price| [ item, year, price ] }
       end
+    end
+
+    def reload!
+      @data = nil
     end
 
     private

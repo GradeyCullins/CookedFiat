@@ -22,7 +22,7 @@ class SitemapController < ApplicationController
     @meta_description = "Browse Fiat Watch inflation calculators and historical cost pages."
     @canonical_path = html_sitemap_path
     @calculator_pages = CALCULATOR_PAGES.map { |label, route| [ label, public_send(route) ] }
-    @cost_pages = AveragePriceCatalog.entries.group_by(&:first)
+    @cost_pages = AveragePriceCatalog.all
   end
 
   private

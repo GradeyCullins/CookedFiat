@@ -1,0 +1,474 @@
+fuel-oil:
+  series_id: APU000072511
+  name: fuel oil #2
+  price_name: fuel oil
+  unit: per gallon
+  calculator: general
+electricity:
+  series_id: APU000072610
+  name: electricity
+  price_name: electricity
+  unit: per kilowatt-hour
+  calculator: general
+utility-gas:
+  series_id: APU000072620
+  name: utility gas
+  price_name: utility gas
+  unit: per therm
+  calculator: general
+gas:
+  series_id: APU000074714
+  name: gas
+  price_name: gas
+  unit: per gallon
+  calculator: gas
+midgrade-gasoline:
+  series_id: APU000074715
+  name: midgrade gasoline
+  price_name: midgrade gasoline
+  unit: per gallon
+  calculator: gas
+premium-gasoline:
+  series_id: APU000074716
+  name: premium gasoline
+  price_name: premium gasoline
+  unit: per gallon
+  calculator: gas
+diesel:
+  series_id: APU000074717
+  name: diesel fuel
+  price_name: diesel
+  unit: per gallon
+  calculator: gas
+flour:
+  series_id: APU0000701111
+  name: all-purpose flour
+  price_name: flour
+  unit: per pound
+  calculator: grocery
+rice:
+  series_id: APU0000701312
+  name: long-grain white rice
+  price_name: rice
+  unit: per pound
+  calculator: grocery
+spaghetti-and-macaroni:
+  series_id: APU0000701322
+  name: spaghetti and macaroni
+  price_name: spaghetti and macaroni
+  unit: per pound
+  calculator: grocery
+bread:
+  series_id: APU0000702111
+  name: bread
+  price_name: bread
+  unit: per pound
+  calculator: grocery
+french-bread:
+  series_id: APU0000702112
+  name: French bread
+  price_name: French bread
+  unit: per pound
+  calculator: grocery
+whole-wheat-bread:
+  series_id: APU0000702212
+  name: whole-wheat bread
+  price_name: whole-wheat bread
+  unit: per pound
+  calculator: grocery
+chocolate-chip-cookies:
+  series_id: APU0000702421
+  name: chocolate chip cookies
+  price_name: chocolate chip cookie
+  unit: per pound
+  calculator: grocery
+ground-chuck:
+  series_id: APU0000703111
+  name: ground chuck
+  price_name: ground chuck
+  unit: per pound
+  calculator: grocery
+ground-beef:
+  series_id: APU0000703112
+  name: ground beef
+  price_name: ground beef
+  unit: per pound
+  calculator: grocery
+lean-ground-beef:
+  series_id: APU0000703113
+  name: lean ground beef
+  price_name: lean ground beef
+  unit: per pound
+  calculator: grocery
+chuck-roast:
+  series_id: APU0000703212
+  name: chuck roast
+  price_name: chuck roast
+  unit: per pound
+  calculator: grocery
+choice-boneless-chuck-roast:
+  series_id: APU0000703213
+  name: Choice boneless chuck roast
+  price_name: Choice boneless chuck roast
+  unit: per pound
+  calculator: grocery
+choice-boneless-round-roast:
+  series_id: APU0000703311
+  name: Choice boneless round roast
+  price_name: Choice boneless round roast
+  unit: per pound
+  calculator: grocery
+beef-stew-meat:
+  series_id: APU0000703432
+  name: beef stew meat
+  price_name: beef stew meat
+  unit: per pound
+  calculator: grocery
+choice-boneless-round-steak:
+  series_id: APU0000703511
+  name: Choice boneless round steak
+  price_name: Choice boneless round steak
+  unit: per pound
+  calculator: grocery
+round-steak:
+  series_id: APU0000703512
+  name: round steak
+  price_name: round steak
+  unit: per pound
+  calculator: grocery
+choice-boneless-sirloin-steak:
+  series_id: APU0000703613
+  name: Choice boneless sirloin steak
+  price_name: Choice boneless sirloin steak
+  unit: per pound
+  calculator: grocery
+bacon:
+  series_id: APU0000704111
+  name: bacon
+  price_name: bacon
+  unit: per pound
+  calculator: grocery
+bone-in-pork-chops:
+  series_id: APU0000704211
+  name: bone-in pork chops
+  price_name: bone-in pork chop
+  unit: per pound
+  calculator: grocery
+boneless-pork-chops:
+  series_id: APU0000704212
+  name: boneless pork chops
+  price_name: boneless pork chop
+  unit: per pound
+  calculator: grocery
+boneless-ham:
+  series_id: APU0000704312
+  name: boneless ham
+  price_name: boneless ham
+  unit: per pound
+  calculator: grocery
+frankfurters:
+  series_id: APU0000705111
+  name: frankfurters
+  price_name: frankfurter
+  unit: per pound
+  calculator: grocery
+bologna:
+  series_id: APU0000705121
+  name: bologna
+  price_name: bologna
+  unit: per pound
+  calculator: grocery
+whole-chicken:
+  series_id: APU0000706111
+  name: whole chicken
+  price_name: whole chicken
+  unit: per pound
+  calculator: grocery
+chicken-legs:
+  series_id: APU0000706212
+  name: chicken legs
+  price_name: chicken leg
+  unit: per pound
+  calculator: grocery
+whole-turkey:
+  series_id: APU0000706311
+  name: whole frozen turkey
+  price_name: frozen turkey
+  unit: per pound
+  calculator: grocery
+eggs:
+  series_id: APU0000708111
+  name: eggs
+  price_name: egg
+  unit: per dozen
+  calculator: grocery
+grade-aa-eggs:
+  series_id: APU0000708112
+  name: Grade AA eggs
+  price_name: Grade AA egg
+  unit: per dozen
+  calculator: grocery
+milk:
+  series_id: APU0000709112
+  name: milk
+  price_name: milk
+  unit: per gallon
+  calculator: grocery
+american-cheese:
+  series_id: APU0000710211
+  name: American cheese
+  price_name: American cheese
+  unit: per pound
+  calculator: grocery
+cheddar-cheese:
+  series_id: APU0000710212
+  name: cheddar cheese
+  price_name: cheddar cheese
+  unit: per pound
+  calculator: grocery
+ice-cream:
+  series_id: APU0000710411
+  name: ice cream
+  price_name: ice cream
+  unit: per half gallon
+  calculator: grocery
+bananas:
+  series_id: APU0000711211
+  name: bananas
+  price_name: banana
+  unit: per pound
+  calculator: grocery
+navel-oranges:
+  series_id: APU0000711311
+  name: Navel oranges
+  price_name: Navel orange
+  unit: per pound
+  calculator: grocery
+grapefruit:
+  series_id: APU0000711411
+  name: grapefruit
+  price_name: grapefruit
+  unit: per pound
+  calculator: grocery
+lemons:
+  series_id: APU0000711412
+  name: lemons
+  price_name: lemon
+  unit: per pound
+  calculator: grocery
+anjou-pears:
+  series_id: APU0000711413
+  name: Anjou pears
+  price_name: Anjou pear
+  unit: per pound
+  calculator: grocery
+peaches:
+  series_id: APU0000711414
+  name: peaches
+  price_name: peach
+  unit: per pound
+  calculator: grocery
+strawberries:
+  series_id: APU0000711415
+  name: strawberries
+  price_name: strawberry
+  unit: per 12-ounce dry pint
+  calculator: grocery
+seedless-grapes:
+  series_id: APU0000711417
+  name: Thompson seedless grapes
+  price_name: seedless grape
+  unit: per pound
+  calculator: grocery
+cherries:
+  series_id: APU0000711418
+  name: cherries
+  price_name: cherry
+  unit: per pound
+  calculator: grocery
+potatoes:
+  series_id: APU0000712112
+  name: white potatoes
+  price_name: potato
+  unit: per pound
+  calculator: grocery
+iceberg-lettuce:
+  series_id: APU0000712211
+  name: iceberg lettuce
+  price_name: iceberg lettuce
+  unit: per pound
+  calculator: grocery
+tomatoes:
+  series_id: APU0000712311
+  name: field-grown tomatoes
+  price_name: tomato
+  unit: per pound
+  calculator: grocery
+sweet-peppers:
+  series_id: APU0000712406
+  name: sweet peppers
+  price_name: sweet pepper
+  unit: per pound
+  calculator: grocery
+broccoli:
+  series_id: APU0000712412
+  name: broccoli
+  price_name: broccoli
+  unit: per pound
+  calculator: grocery
+orange-juice-concentrate:
+  series_id: APU0000713111
+  name: frozen orange juice concentrate
+  price_name: orange juice concentrate
+  unit: per 16 ounces
+  calculator: grocery
+canned-corn:
+  series_id: APU0000714221
+  name: canned corn
+  price_name: canned corn
+  unit: per pound
+  calculator: grocery
+dried-beans:
+  series_id: APU0000714233
+  name: dried beans
+  price_name: dried bean
+  unit: per pound
+  calculator: grocery
+sugar:
+  series_id: APU0000715211
+  name: sugar
+  price_name: sugar
+  unit: per pound
+  calculator: grocery
+packaged-sugar:
+  series_id: APU0000715212
+  name: packaged sugar
+  price_name: packaged sugar
+  unit: per pound
+  calculator: grocery
+margarine:
+  series_id: APU0000716116
+  name: soft margarine
+  price_name: margarine
+  unit: per pound
+  calculator: grocery
+coffee:
+  series_id: APU0000717311
+  name: ground coffee
+  price_name: coffee
+  unit: per pound
+  calculator: grocery
+potato-chips:
+  series_id: APU0000718311
+  name: potato chips
+  price_name: potato chip
+  unit: per 16 ounces
+  calculator: grocery
+malt-beverages:
+  series_id: APU0000720111
+  name: malt beverages
+  price_name: malt beverage
+  unit: per 16 ounces
+  calculator: grocery
+vodka:
+  series_id: APU0000720222
+  name: vodka
+  price_name: vodka
+  unit: per liter
+  calculator: grocery
+table-wine:
+  series_id: APU0000720311
+  name: table wine
+  price_name: table wine
+  unit: per liter
+  calculator: grocery
+all-gasoline:
+  series_id: APU00007471A
+  name: all gasoline types
+  price_name: gasoline
+  unit: per gallon
+  calculator: gas
+all-ground-beef:
+  series_id: APU0000FC1101
+  name: all uncooked ground beef
+  price_name: uncooked ground beef
+  unit: per pound
+  calculator: grocery
+all-beef-roasts:
+  series_id: APU0000FC2101
+  name: all uncooked beef roasts
+  price_name: uncooked beef roast
+  unit: per pound
+  calculator: grocery
+all-beef-steaks:
+  series_id: APU0000FC3101
+  name: all uncooked beef steaks
+  price_name: uncooked beef steak
+  unit: per pound
+  calculator: grocery
+other-uncooked-beef:
+  series_id: APU0000FC4101
+  name: other uncooked beef
+  price_name: other uncooked beef
+  unit: per pound
+  calculator: grocery
+all-ham:
+  series_id: APU0000FD2101
+  name: all ham
+  price_name: ham
+  unit: per pound
+  calculator: grocery
+all-pork-chops:
+  series_id: APU0000FD3101
+  name: all pork chops
+  price_name: pork chop
+  unit: per pound
+  calculator: grocery
+other-pork:
+  series_id: APU0000FD4101
+  name: other pork
+  price_name: other pork
+  unit: per pound
+  calculator: grocery
+chicken-breast:
+  series_id: APU0000FF1101
+  name: boneless chicken breast
+  price_name: chicken breast
+  unit: per pound
+  calculator: grocery
+romaine-lettuce:
+  series_id: APU0000FL2101
+  name: romaine lettuce
+  price_name: romaine lettuce
+  unit: per pound
+  calculator: grocery
+reduced-fat-milk:
+  series_id: APU0000FJ1101
+  name: reduced-fat and skim milk
+  price_name: reduced-fat milk
+  unit: per gallon
+  calculator: grocery
+yogurt:
+  series_id: APU0000FJ4101
+  name: yogurt
+  price_name: yogurt
+  unit: per 8 ounces
+  calculator: grocery
+soft-drinks-2-liter:
+  series_id: APU0000FN1101
+  name: 2-liter soft drinks
+  price_name: 2-liter soft drink
+  unit: per 2-liter bottle
+  calculator: grocery
+soft-drinks-12-pack:
+  series_id: APU0000FN1102
+  name: 12-pack soft drinks
+  price_name: 12-pack soft drink
+  unit: per 12-pack
+  calculator: grocery
+butter:
+  series_id: APU0000FS1101
+  name: butter
+  price_name: butter
+  unit: per pound
+  calculator: grocery

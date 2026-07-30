@@ -29,14 +29,4 @@
     <% end %>
   </div>
 
-  <section class="mt-12 border-t-4 border-ink pt-10" aria-labelledby="related-hubs-heading">
-    <h2 id="related-hubs-heading" class="font-display text-4xl font-black text-secondary">More historical prices</h2>
-    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <% @related_items.each do |item| %>
-        <li>
-          <a class="block border-4 border-ink bg-secondary-soft px-4 py-3 font-black text-ink shadow-[5px_5px_0_var(--color-ink)] hover:-translate-x-1 hover:-translate-y-1 focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_item_path(item.slug) %>"><%= historical_price_link_label(item) %></a>
-        </li>
-      <% end %>
-    </ul>
-  </section>
 </section>

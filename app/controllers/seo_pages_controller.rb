@@ -78,7 +78,7 @@ class SeoPagesController < ApplicationController
         },
         {
           question: "Can I compare specific grocery items?",
-          answer: "For some items, Fiat Watch also has BLS average-price pages for gas, eggs, bread, milk, and ground beef."
+          answer: "Yes. Fiat Watch has historical BLS average-price pages for dozens of food and energy products, with annual and monthly comparisons where data is available."
         }
       ]
     },
