@@ -23,6 +23,17 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", cost_page_path("bread", 1980), count: 0
     assert_select "a[href=?]", gas_inflation_calculator_path, text: "Gas inflation calculator"
     assert_select "p", /APU000074714/
+    assert_select "#cost-page-hero > figure[data-controller=?][data-price-chart-highlight-year-value=?]", "price-chart", "1980", count: 1 do |charts|
+      chart = charts.first
+      years = JSON.parse(chart["data-price-chart-years-value"])
+      prices = JSON.parse(chart["data-price-chart-prices-value"])
+
+      assert_equal AveragePriceCatalog.find("gas").entries.map(&:first), years
+      assert_equal AveragePriceCatalog.find("gas").entries.map(&:second), prices
+      assert_equal "Gas average price", chart["data-price-chart-label-value"]
+      assert_equal "per gallon", chart["data-price-chart-unit-value"]
+      assert_select "canvas[data-price-chart-target=?][role=?]", "canvas", "img", count: 1
+    end
   end
 
   test "ground beef page uses configured slug and source data" do
@@ -42,8 +53,12 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "title", "Historical Gas Prices by Year | Fiat Watch"
     assert_select "link[rel=?][href$=?]", "canonical", cost_item_path("gas")
     assert_select "h1", "Historical gas prices by year"
-    assert_select "a[href=?]", cost_page_path("gas", 1980), text: /Gas in 1980/
-    assert_select "a[href=?]", cost_page_path("gas", 2025), text: /Gas in 2025/
+    assert_select "table[aria-label=?]", "Gas prices by year" do
+      assert_select "tbody tr", count: AveragePriceCatalog.find("gas").entries.length
+      assert_select "a[href=?]", cost_page_path("gas", 1980), text: "View"
+      assert_select "a[href=?]", cost_page_path("gas", 2025), text: "View"
+      assert_select "[aria-hidden=?]", "true", text: "→", count: 0
+    end
     assert_select "a[href=?]", cost_item_path("eggs"), count: 0
     assert_select "a[href=?]", gas_inflation_calculator_path, text: "Gas inflation calculator"
     assert_select "span[data-nosnippet]", text: "$1.25 per gallon"

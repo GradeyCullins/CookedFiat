@@ -24,6 +24,7 @@ class CostPagesController < ApplicationController
     @year = params[:year].to_i
     @latest_year = CpiCalculator.latest_year
     @inflation_result = CpiCalculator.convert(amount: @year_price, from_year: @year, to_year: @latest_year)
+    @price_history = @item.entries
     @previous_entry, @next_entry = neighboring_entries(@item, @year)
     @month_rows = month_rows_for_year(@item, @year)
     @calculator_link = calculator_link_for(@item)

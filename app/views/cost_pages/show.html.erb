@@ -1,7 +1,7 @@
 <% price = number_to_currency(@year_price) %>
 <% adjusted_price = @inflation_result.converted_formatted %>
 
-<section class="mx-auto grid min-h-[calc(100svh-11rem)] w-full max-w-7xl content-center gap-6 px-5 py-6 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:py-8">
+<section id="cost-page-hero" class="mx-auto grid w-full max-w-7xl gap-6 px-5 py-6 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:py-8">
   <div>
     <p class="w-fit -rotate-1 bg-secondary-soft px-3 py-2 font-display text-base font-black uppercase text-ink shadow-[5px_5px_0_var(--color-ink)] sm:text-xl">BLS average price</p>
     <h1 class="mt-5 max-w-4xl font-display text-5xl font-black leading-[0.94] text-secondary sm:text-7xl lg:text-8xl">
@@ -26,6 +26,29 @@
       </p>
     </div>
   </aside>
+
+  <figure
+    class="border-4 border-ink bg-paper p-5 text-ink shadow-[9px_9px_0_var(--color-secondary-soft)] sm:p-6 lg:col-span-2"
+    data-controller="price-chart"
+    data-price-chart-years-value="<%= @price_history.map(&:first).to_json %>"
+    data-price-chart-prices-value="<%= @price_history.map(&:second).to_json %>"
+    data-price-chart-label-value="<%= @item.question_name.capitalize %> average price"
+    data-price-chart-unit-value="<%= @item.unit %>"
+    data-price-chart-highlight-year-value="<%= @year %>"
+  >
+    <figcaption id="product-price-chart-caption">
+      <h2 id="price-history-heading" class="font-display text-4xl font-black text-secondary"><%= @item.question_name.capitalize %> prices over time</h2>
+      <p class="mt-2 text-base font-bold text-ink-muted sm:text-lg">Annual BLS average prices. The highlighted point marks <%= @year %>.</p>
+    </figcaption>
+    <div class="mt-5 h-72 w-full border-4 border-ink bg-white p-3 sm:h-80 sm:p-4">
+      <canvas
+        data-price-chart-target="canvas"
+        role="img"
+        aria-label="Annual <%= @item.question_name %> price trend from <%= @price_history.first.first %> to <%= @price_history.last.first %>"
+        aria-describedby="product-price-chart-caption"
+      ></canvas>
+    </div>
+  </figure>
 </section>
 
 <section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-ink sm:px-8" aria-labelledby="related-prices-heading">

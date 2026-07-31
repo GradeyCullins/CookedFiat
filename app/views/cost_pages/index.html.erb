@@ -19,14 +19,34 @@
 
 <section class="mx-auto w-full max-w-7xl px-5 pb-16 pt-6 text-ink sm:px-8" aria-labelledby="year-links-heading">
   <h2 id="year-links-heading" class="font-display text-4xl font-black text-secondary"><%= @item.question_name.capitalize %> prices by year</h2>
-  <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    <% @price_rows.each do |row| %>
-      <a class="block border-4 border-ink bg-white p-4 text-ink shadow-[6px_6px_0_var(--color-secondary-soft)] hover:-translate-x-1 hover:-translate-y-1 hover:text-secondary focus:-translate-x-1 focus:-translate-y-1 focus:outline-none" href="<%= cost_page_path(@item.slug, row.fetch(:year)) %>">
-        <span class="block font-display text-3xl font-black"><%= @item.question_name.capitalize %> in <%= row.fetch(:year) %></span>
-        <span class="mt-2 block text-lg font-bold" data-nosnippet><%= number_to_currency(row.fetch(:price)) %> <%= @item.unit %></span>
-        <span class="mt-1 block text-sm font-bold text-ink-subtle" data-nosnippet><%= row.fetch(:adjusted_price) %> in <%= @latest_year %> dollars</span>
-      </a>
-    <% end %>
+  <div class="mt-5 overflow-x-auto border-4 border-ink bg-white shadow-[7px_7px_0_var(--color-secondary-soft)]">
+    <table class="w-full min-w-[42rem] border-collapse text-left" aria-label="<%= @item.question_name.capitalize %> prices by year">
+      <thead class="bg-ink text-xs font-black uppercase tracking-[0.14em] text-white">
+        <tr>
+          <th class="px-4 py-3 sm:px-5" scope="col">Year</th>
+          <th class="px-4 py-3 text-right sm:px-5" scope="col">Average price</th>
+          <th class="px-4 py-3 text-right sm:px-5" scope="col"><%= @latest_year %> dollars</th>
+          <th class="px-4 py-3 text-right sm:px-5" scope="col">Details</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y-2 divide-ink">
+        <% @price_rows.each do |row| %>
+          <tr class="group transition-colors hover:bg-secondary-soft focus-within:bg-secondary-soft">
+            <th class="px-4 py-3 font-display text-xl font-black text-ink sm:px-5 sm:text-2xl" scope="row">
+              <%= row.fetch(:year) %>
+            </th>
+            <td class="px-4 py-3 text-right text-base font-black text-ink sm:px-5 sm:text-lg">
+              <span data-nosnippet><%= number_to_currency(row.fetch(:price)) %> <%= @item.unit %></span>
+            </td>
+            <td class="px-4 py-3 text-right text-sm font-bold text-ink-subtle sm:px-5 sm:text-base">
+              <span data-nosnippet><%= row.fetch(:adjusted_price) %></span>
+            </td>
+            <td class="px-4 py-3 text-right sm:px-5">
+              <a class="font-black uppercase text-secondary underline decoration-2 underline-offset-4 hover:text-ink focus:outline-none focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-primary" href="<%= cost_page_path(@item.slug, row.fetch(:year)) %>">View</a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
   </div>
-
 </section>

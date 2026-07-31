@@ -45,7 +45,10 @@ const compactCurrency = new Intl.NumberFormat("en-US", {
 export default class extends Controller {
   static targets = ["canvas"]
   static values = {
+    highlightYear: Number,
+    label: String,
     prices: Array,
+    unit: String,
     years: Array
   }
 
@@ -55,7 +58,7 @@ export default class extends Controller {
       data: {
         labels: this.yearsValue,
         datasets: [{
-          label: "Equivalent price",
+          label: this.hasLabelValue ? this.labelValue : "Equivalent price",
           data: this.pricesValue,
           backgroundColor: colors.fill,
           borderColor: colors.secondary,
@@ -64,7 +67,7 @@ export default class extends Controller {
           fill: true,
           pointBackgroundColor: colors.primary,
           pointBorderColor: colors.ink,
-          pointBorderWidth: 2,
+          pointBorderWidth: (context) => this.isHighlighted(context.dataIndex) ? 3 : 2,
           pointHitRadius: 10,
           pointHoverRadius: 6,
           pointRadius: (context) => this.pointRadius(context.dataIndex)
@@ -90,7 +93,7 @@ export default class extends Controller {
               weight: "700"
             },
             callbacks: {
-              label: (context) => `${currency.format(context.parsed.y)} equivalent price`
+              label: (context) => this.tooltipLabel(context.parsed.y)
             },
             displayColors: false,
             padding: 12,
@@ -144,6 +147,7 @@ export default class extends Controller {
   }
 
   pointRadius(index) {
+    if (this.isHighlighted(index)) return 7
     if (index === 0 || index === this.pricesValue.length - 1) return 5
     return this.pricesValue.length <= 20 ? 2 : 0
   }
@@ -152,10 +156,19 @@ export default class extends Controller {
     const lastIndex = this.yearsValue.length - 1
     const interval = Math.max(1, Math.ceil(lastIndex / 5))
 
-    if (index === 0 || index === lastIndex || index % interval === 0) {
+    if (index === 0 || index === lastIndex || this.isHighlighted(index) || index % interval === 0) {
       return this.yearsValue[index]
     }
 
     return ""
+  }
+
+  isHighlighted(index) {
+    return this.hasHighlightYearValue && this.yearsValue[index] === this.highlightYearValue
+  }
+
+  tooltipLabel(value) {
+    const suffix = this.hasUnitValue ? ` ${this.unitValue}` : " equivalent price"
+    return `${currency.format(value)}${suffix}`
   }
 }

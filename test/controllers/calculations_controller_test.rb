@@ -21,6 +21,7 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
       assert_select "label[for=?]", "amount", text: "Amount"
       assert_select "label[for=?]", "from_year", text: "From year"
       assert_select "label[for=?]", "to_year", text: "To year"
+      assert_select "a", text: "Do another calculation", count: 0
     end
     assert_select "[aria-label=?]", "Calculator features", count: 0
     [
@@ -74,6 +75,8 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
           assert_select "canvas[data-price-chart-target=?][role=?]", "canvas", "img", count: 1
         end
       end
+      assert_select "form[data-turbo-frame=?]", "result", count: 0
+      assert_select "a[href=?][data-turbo-frame=?][data-turbo-action=?]", root_path, "result", "advance", text: "Do another calculation", count: 1
     end
     assert_select "turbo-frame#result[autoscroll]", count: 0
     assert_select "aside[aria-label=?]", "Advertising", count: 0
@@ -85,6 +88,10 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[role=?]", "alert"
     assert_select "[data-analytics-event-name-value=?]", "calculation_completed", count: 0
+    assert_select "#calculator-panel > turbo-frame#result" do
+      assert_select "form[data-turbo-frame=?]", "result", count: 1
+      assert_select "a", text: "Do another calculation", count: 0
+    end
     assert_select "aside[aria-label=?]", "Advertising", count: 0
   end
 end
