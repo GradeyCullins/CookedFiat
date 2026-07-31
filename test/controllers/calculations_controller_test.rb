@@ -7,9 +7,10 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", "US Inflation Calculator With CPI Data | Fiat Watch"
     assert_select "meta[property=?][content=?]", "og:title", "US Inflation Calculator With CPI Data | Fiat Watch"
-    assert_select "meta[property=?][content$=?]", "og:url", "/"
-    assert_select "meta[property=?][content$=?]", "og:image", "/opengraph-card.png"
-    assert_select "meta[name=?][content$=?]", "twitter:image", "/opengraph-card.png"
+    assert_select "link[rel=?][href=?]", "canonical", "https://fiat.watch/"
+    assert_select "meta[property=?][content=?]", "og:url", "https://fiat.watch/"
+    assert_select "meta[property=?][content=?]", "og:image", "https://fiat.watch/opengraph-card.png"
+    assert_select "meta[name=?][content=?]", "twitter:image", "https://fiat.watch/opengraph-card.png"
     assert_select "meta[name=?][content=?]", "theme-color", "#FFD03A"
     assert_select "header p", "Financial tools for understanding prices, value, and purchasing power."
     assert_select "h1", /What was your money\s+really worth\?/

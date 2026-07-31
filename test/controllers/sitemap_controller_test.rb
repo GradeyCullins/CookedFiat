@@ -2,9 +2,13 @@ require "test_helper"
 
 class SitemapControllerTest < ActionDispatch::IntegrationTest
   test "sitemap includes monetization seo pages" do
+    https!
+    host! "fiat.watch"
     get sitemap_path
 
     assert_response :success
+    assert_not_includes response.body, "www.fiat.watch"
+    assert_not_includes response.body, "http://fiat.watch"
     assert_includes response.body, salary_inflation_calculator_url
     assert_includes response.body, rent_inflation_calculator_url
     assert_includes response.body, grocery_inflation_calculator_url

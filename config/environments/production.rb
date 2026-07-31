@@ -3,6 +3,8 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  config.middleware.insert_before 0, CanonicalHostRedirect
+
   # Code is not reloaded between requests.
   config.enable_reloading = false
 
@@ -57,8 +59,12 @@ Rails.application.configure do
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
 
-  # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  # Use the public canonical origin for generated URLs.
+  Rails.application.routes.default_url_options = {
+    host: CanonicalHostRedirect::CANONICAL_HOST,
+    protocol: "https"
+  }
+  config.action_mailer.default_url_options = Rails.application.routes.default_url_options
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {
