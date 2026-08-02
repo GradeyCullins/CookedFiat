@@ -3,7 +3,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Fiat Watch",
-    "url": canonical_origin,
+    "url": request.base_url,
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -104,8 +104,8 @@
       Official CPI-U data · <%= CpiCalculator.earliest_year %>–<%= CpiCalculator.latest_year %>
     </p>
     <h1 id="hero-heading" class="mt-5 max-w-2xl font-display text-5xl font-black leading-[0.9] text-ink sm:text-7xl lg:text-7xl xl:text-8xl">
-      What was your money
-      <span class="relative mt-2 inline-block -rotate-1 bg-secondary px-3 py-1 text-white shadow-[8px_8px_0_var(--color-ink)] sm:px-4">really worth?</span>
+      US inflation calculator
+      <span class="relative mt-2 inline-block -rotate-1 bg-secondary px-3 py-1 text-white shadow-[8px_8px_0_var(--color-ink)] sm:px-4">$X in <em>year A</em> equals $Y in <em>year B</em>.</span>
     </h1>
     <p class="mt-7 max-w-xl text-lg font-bold leading-snug text-ink-muted sm:text-xl">
       Compare the buying power of any US dollar amount across more than a century. Pick two years and get the answer instantly.

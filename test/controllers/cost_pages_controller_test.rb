@@ -6,7 +6,7 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "title", "How Much Did Gas Cost in 1980? | Fiat Watch"
-    description = "See the BLS average price of gas in 1980, the original source data, and its inflation-adjusted value in #{CpiCalculator.latest_year} dollars."
+    description = "Gas cost $1.25 per gallon in 1980, based on BLS average price data. See the inflation-adjusted value in #{CpiCalculator.latest_year} dollars."
     assert_select "meta[name=?][content=?]", "description", description
     assert_select "meta[property=?][content=?]", "og:description", description
     assert_select "meta[name=?][content=?]", "twitter:description", description
@@ -81,7 +81,7 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "title", "How Much Did Gas Cost in March 2015? | Fiat Watch"
-    description = "See the BLS average price of gas in March 2015, the original source data, and its inflation-adjusted value in #{CpiCalculator.latest_year} dollars."
+    description = "Gas cost $2.48 per gallon in March 2015, based on BLS average price data. See the inflation-adjusted value in #{CpiCalculator.latest_year} dollars."
     assert_select "meta[name=?][content=?]", "description", description
     assert_select "meta[property=?][content=?]", "og:description", description
     assert_select "meta[name=?][content=?]", "twitter:description", description

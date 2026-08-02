@@ -7,13 +7,13 @@ class CalculationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", "US Inflation Calculator With CPI Data | Fiat Watch"
     assert_select "meta[property=?][content=?]", "og:title", "US Inflation Calculator With CPI Data | Fiat Watch"
-    assert_select "link[rel=?][href=?]", "canonical", "https://fiat.watch/"
-    assert_select "meta[property=?][content=?]", "og:url", "https://fiat.watch/"
-    assert_select "meta[property=?][content=?]", "og:image", "https://fiat.watch/opengraph-card.png"
-    assert_select "meta[name=?][content=?]", "twitter:image", "https://fiat.watch/opengraph-card.png"
+    assert_select "link[rel=?][href=?]", "canonical", "http://www.example.com/"
+    assert_select "meta[property=?][content=?]", "og:url", "http://www.example.com/"
+    assert_select "meta[property=?][content=?]", "og:image", "http://www.example.com/opengraph-card.png"
+    assert_select "meta[name=?][content=?]", "twitter:image", "http://www.example.com/opengraph-card.png"
     assert_select "meta[name=?][content=?]", "theme-color", "#FFD03A"
     assert_select "header p", "Financial tools for understanding prices, value, and purchasing power."
-    assert_select "h1", /What was your money\s+really worth\?/
+    assert_select "h1", /US inflation calculator\s+\$X in year A equals \$Y in year B\./
     assert_select ".dollar-grid[aria-hidden=?]", "true", count: 1
     assert_select "#calculator-panel" do
       assert_select "turbo-frame#result"

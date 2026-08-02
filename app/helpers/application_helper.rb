@@ -21,15 +21,11 @@ module ApplicationHelper
   end
 
   def canonical_url
-    CanonicalHostRedirect::CANONICAL_ORIGIN + (@canonical_path.presence || request.path)
+    request.base_url + (@canonical_path.presence || request.path)
   end
 
   def og_image_url
-    CanonicalHostRedirect::CANONICAL_ORIGIN + DEFAULT_OG_IMAGE_PATH
-  end
-
-  def canonical_origin
-    CanonicalHostRedirect::CANONICAL_ORIGIN
+    request.base_url + DEFAULT_OG_IMAGE_PATH
   end
 
   def og_image_alt
