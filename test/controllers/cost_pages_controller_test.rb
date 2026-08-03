@@ -10,12 +10,19 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[name=?][content=?]", "description", description
     assert_select "meta[property=?][content=?]", "og:description", description
     assert_select "meta[name=?][content=?]", "twitter:description", description
-    assert_select "script[type=?]", "application/ld+json", count: 0
+    assert_select "head script[type=?]", "application/ld+json", count: 1 do |scripts|
+      faq = JSON.parse(scripts.first.text)
+
+      assert_equal "https://schema.org", faq.fetch("@context")
+      assert_equal "FAQPage", faq.fetch("@type")
+      assert_equal "How much did gas cost in 1980?", faq.dig("mainEntity", 0, "name")
+      assert_equal "Gas cost $1.25 per gallon in 1980, based on Gasoline, unleaded regular, per gallon/3.785 liters from U.S. Bureau of Labor Statistics Average Price Data.", faq.dig("mainEntity", 0, "acceptedAnswer", "text")
+      assert_equal "What is $1.25 in 1980 worth in #{CpiCalculator.latest_year}?", faq.dig("mainEntity", 1, "name")
+    end
     assert_select "link[rel=?][href$=?]", "canonical", cost_page_path("gas", 1980)
     assert_select "h1", "How much did gas cost in 1980?"
     assert_select "p", /Gas averaged \$1\.25 per gallon in 1980/
-    assert_select "span[data-nosnippet]", "$1.25"
-    assert_select "aside div[data-nosnippet]", 1
+    assert_select "[data-nosnippet]", count: 0
     assert_select "a[href*=?]", calculation_path
     assert_select "a[href=?]", cost_item_path("gas"), text: "Historical gas prices"
     assert_select "a[href=?]", cost_page_path("gas", 1981), text: "Gas prices in 1981"
@@ -61,7 +68,7 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     end
     assert_select "a[href=?]", cost_item_path("eggs"), count: 0
     assert_select "a[href=?]", gas_inflation_calculator_path, text: "Gas inflation calculator"
-    assert_select "span[data-nosnippet]", text: "$1.25 per gallon"
+    assert_select "[data-nosnippet]", count: 0
   end
 
   test "unknown cost item hub returns not found" do
@@ -85,12 +92,19 @@ class CostPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[name=?][content=?]", "description", description
     assert_select "meta[property=?][content=?]", "og:description", description
     assert_select "meta[name=?][content=?]", "twitter:description", description
-    assert_select "script[type=?]", "application/ld+json", count: 0
+    assert_select "head script[type=?]", "application/ld+json", count: 1 do |scripts|
+      faq = JSON.parse(scripts.first.text)
+
+      assert_equal "https://schema.org", faq.fetch("@context")
+      assert_equal "FAQPage", faq.fetch("@type")
+      assert_equal "How much did gas cost in March 2015?", faq.dig("mainEntity", 0, "name")
+      assert_equal "Gas cost $2.48 per gallon in March 2015, based on Gasoline, unleaded regular, per gallon/3.785 liters from U.S. Bureau of Labor Statistics Average Price Data.", faq.dig("mainEntity", 0, "acceptedAnswer", "text")
+      assert_equal "What is $2.48 in March 2015 worth in #{CpiCalculator.latest_year}?", faq.dig("mainEntity", 1, "name")
+    end
     assert_select "link[rel=?][href$=?]", "canonical", cost_month_page_path("gas", 2015, "03")
     assert_select "h1", "How much did gas cost in March 2015?"
     assert_select "p", /Gas averaged \$2\.48 per gallon in March 2015/
-    assert_select "span[data-nosnippet]", "$2.48"
-    assert_select "aside div[data-nosnippet]", 1
+    assert_select "[data-nosnippet]", count: 0
     assert_select "a[href=?]", cost_page_path("gas", 2015), text: "Gas prices in 2015"
     assert_select "a[href=?]", cost_item_path("gas"), text: "Historical gas prices"
     assert_select "a[href=?]", cost_month_page_path("gas", 2015, "02"), text: "Gas prices in February 2015"
